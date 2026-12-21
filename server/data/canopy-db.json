@@ -1,95 +1,208 @@
 {
-  "users": [
-    {
-      "id": "usr_founder_aarushi",
-      "email": "canopy.connect.collaborate@gmail.com",
-      "fullName": "Aarushi Chatterjee",
-      "displayName": "Aarushi Chatterjee",
-      "role": "owner",
-      "roles": [
-        "owner",
-        "admin",
-        "curator"
-      ],
-      "createdAt": "2026-08-01T00:00:00Z"
-    }
-  ],
+  "users": [],
   "profiles": [],
   "build_calls": [
     {
-      "id": "call_singapore_cooling",
-      "title": "Cooling Singapore: Urban Heat Island Mitigation Sensor Array",
-      "organization": "Singapore Urban Climate Lab",
+      "id": "call_1797836186883",
+      "creatorId": "usr_org_holder",
+      "createdBy": "usr_org_holder",
+      "title": "Automated Soil Microgrid Sensor Hub",
+      "orgName": "Canopy Agritech",
+      "organization": "Canopy Agritech",
+      "problemStatement": "Scope low-power telemetry for drought forecasting.",
       "domain": "climate",
-      "status": "open",
-      "problemStatement": "Dense high-rise concrete canyons experience localized temperatures up to 7°C higher than surrounding vegetative areas. Existing municipal weather stations are spaced 5 km apart, creating blind spots in hyper-local pedestrian wind tunnels.",
-      "pilotBudget": "$35,000 deployment grant + pilot installation across 4 city blocks",
-      "targetDeliverable": "Low-profile solar/battery micro-weather telemetry stations transmitting micro-climate telemetry over NB-IoT every 90 seconds.",
+      "targetDeliverable": "Open hardware soil moisture probe and live telemetry pipeline",
+      "targetOutcomes": [],
+      "pilotBudget": "$15,000 Deployment Grant",
+      "rewardPool": "$15,000 Deployment Grant",
+      "timeline": "2–4 weeks",
+      "contactChannel": "org@agritech.org",
+      "datasetAccessUrl": "https://data.example.org/soil-grid",
       "neededSkills": [
-        "Embedded C",
-        "NB-IoT",
-        "Thermal Modeling",
-        "Hardware Enclosure"
+        "Firmware",
+        "Rust"
       ],
-      "researchReference": "UHI micro-climate data schema v2.1",
+      "status": "open",
+      "moderationStatus": "approved",
+      "isIllustrative": false,
+      "createdAt": "2026-12-21T06:56:26.883Z",
+      "updatedAt": "2026-12-21T06:56:26.900Z"
+    },
+    {
+      "id": "call_groundwater",
+      "creatorId": "usr_canopy_illustrative",
+      "title": "Groundwater contamination sensor optical probe",
+      "orgName": "Community Hydrology Initiative (Illustrative)",
+      "problemStatement": "Illustrative Example: Build an optical sensor that flags chemical contamination in real time. This is a reference demonstration of a Canopy Build Call.",
+      "domain": "climate",
+      "targetDeliverable": "Open-source spectrophotometric probe schematic and telemetry firmware.",
+      "pilotBudget": "Sample deployment budget (demonstration only)",
+      "datasetAccessUrl": "https://data.canopy.internal/sets/gw-sensor-sample",
+      "neededSkills": [
+        "Hardware",
+        "Embedded C",
+        "Spectroscopy"
+      ],
+      "status": "illustrative_sample",
       "isIllustrative": true,
-      "createdAt": "2026-08-01T00:00:00Z"
+      "createdAt": "2026-08-20T10:00:00Z"
     }
   ],
-  "matches": [],
+  "matches": [
+    {
+      "id": "mat_man_1797836187039",
+      "requesterId": "usr_founder_aarushi",
+      "recipientId": "usr_water_ngo",
+      "userId": "usr_founder_aarushi",
+      "matchUserId": "usr_water_ngo",
+      "buildCallId": null,
+      "callId": null,
+      "intentNote": "",
+      "proposedRole": "Collaborator",
+      "status": "connected",
+      "stage": "introduced",
+      "assignedCuratorId": "usr_founder_aarushi",
+      "curatorNotes": "Verified technical overlap in embedded telemetry. Introducing for 48-hr trial sprint.",
+      "internalFitScore": 85,
+      "score": 85,
+      "mutualConsent": true,
+      "revealedContact": null,
+      "matchMetadata": {
+        "intentNote": "",
+        "proposedRole": "Collaborator",
+        "revealedContact": null
+      },
+      "recipientConsentAt": null,
+      "requesterConsentAt": null,
+      "contactReleasedAt": null,
+      "contactReleasedBy": null,
+      "introductionSentAt": "2026-12-21T06:56:27.039Z",
+      "expiresAt": null,
+      "createdAt": "2026-12-21T06:56:27.039Z",
+      "updatedAt": "2026-12-21T06:56:27.039Z"
+    },
+    {
+      "id": "mtc_1797836186919",
+      "requesterId": "usr_1797836186584",
+      "recipientId": "usr_water_ngo",
+      "userId": "usr_1797836186584",
+      "matchUserId": "usr_water_ngo",
+      "buildCallId": null,
+      "callId": null,
+      "intentNote": "",
+      "proposedRole": "Collaborator",
+      "status": "pending",
+      "stage": "proposed",
+      "assignedCuratorId": null,
+      "curatorNotes": "",
+      "internalFitScore": 85,
+      "score": 85,
+      "mutualConsent": false,
+      "revealedContact": null,
+      "matchMetadata": {
+        "intentNote": "Excited to collaborate on the sensor pipeline.",
+        "proposedRole": "Collaborator",
+        "revealedContact": null
+      },
+      "recipientConsentAt": null,
+      "requesterConsentAt": null,
+      "contactReleasedAt": null,
+      "contactReleasedBy": null,
+      "introductionSentAt": null,
+      "expiresAt": null,
+      "createdAt": "2026-12-21T06:56:26.919Z",
+      "updatedAt": null
+    }
+  ],
   "sprints": [
     {
-      "id": "sp_groundwater",
-      "title": "Groundwater Sensor Network Calibration",
-      "buildCallId": "call_singapore_cooling",
-      "description": "High-turbidity optical telemetry and drift rejection filter across 14 rural monitoring boreholes.",
-      "problemStatement": "High-turbidity optical telemetry and drift rejection filter across 14 rural monitoring boreholes.",
+      "id": "sp_groundwater_sample",
+      "buildCallId": "call_groundwater",
+      "title": "Groundwater optical probe calibration squad",
+      "description": "Illustrative Demonstration: Assembling optical probe enclosure, testing ADC response curves, and validating telemetry.",
       "domain": "climate",
-      "stage": "building",
+      "stage": "forming",
       "teamCapacity": 3,
-      "currentMembersCount": 3,
       "members": [
         {
           "userId": "usr_illustrative_1",
           "squadRole": "Hardware Lead",
-          "displayName": "Elena R. (Demo)",
+          "displayName": "Field Engineer (Sample)",
           "avatarSeed": "gw-1"
-        },
-        {
-          "userId": "usr_illustrative_2",
-          "squadRole": "Field Hydrologist",
-          "displayName": "Dr. Vance (Demo)",
-          "avatarSeed": "gw-2"
-        },
-        {
-          "userId": "usr_illustrative_3",
-          "squadRole": "Firmware Engineer",
-          "displayName": "Devon S. (Demo)",
-          "avatarSeed": "gw-3"
         }
       ],
-      "targetDeliverable": "Ruggedized optical sensor enclosure and automated drift rejection firmware (Python/C).",
       "skillTags": [
         "Climate",
-        "Hardware",
-        "Optical Sensors",
-        "LoRaWAN"
+        "Hardware"
       ],
-      "daysTotal": 21,
+      "startDate": "2026-08-25",
+      "endDate": "2026-09-08",
+      "daysTotal": 14,
       "daysLeft": 9,
-      "progressPct": 64,
-      "statusHint": "Illustrative Example • Cycle Benchmark",
-      "isIllustrative": true
+      "progressPct": 33,
+      "isIllustrative": true,
+      "statusHint": "Illustrative demonstration cycle",
+      "applications": [
+        {
+          "id": "app_sp_1797836186929",
+          "sprintId": "sp_groundwater_sample",
+          "sprintTitle": "Groundwater optical probe calibration squad",
+          "applicantId": "usr_1797836186584",
+          "applicantName": "Elena Test",
+          "applicantEmail": "builder.1797836186532@canopy.test",
+          "role": "Sensors Lead",
+          "note": "",
+          "skills": [
+            "Sensors Lead"
+          ],
+          "availability": "Full sprint (2–4 weeks)",
+          "portfolioUrl": "",
+          "status": "pending_review",
+          "isLocalGuest": false,
+          "createdAt": "2026-12-21T06:56:26.929Z"
+        }
+      ],
+      "updatedAt": "2026-12-21T06:56:26.930Z"
     }
   ],
   "notebook_entries": [
     {
+      "id": "entry_1797836186940",
+      "authorId": "usr_1797836186584",
+      "userId": "usr_1797836186584",
+      "authorName": "Elena Test",
+      "sprintId": null,
+      "parentEntryId": null,
+      "grownFromLabel": "Independent Field Note",
+      "title": "Sensor calibration under turbidity",
+      "content": "Validation passed cleanly.",
+      "bodyMarkdown": "Validation passed cleanly.",
+      "summarySnippet": "Validation passed cleanly.",
+      "teaser": "",
+      "domain": "climate",
+      "entryType": "post-mortem",
+      "tags": [],
+      "branches": [],
+      "moderationStatus": "approved",
+      "isPublic": true,
+      "isIllustrative": false,
+      "coverImageUrl": null,
+      "readingTimeMinutes": 1,
+      "viewCount": 1,
+      "isFeatured": false,
+      "isFounderPost": false,
+      "status": "published",
+      "createdAt": "2026-12-21T06:56:26.940Z",
+      "updatedAt": null
+    },
+    {
       "id": "entry_groundwater",
-      "authorId": "usr_founder_aarushi",
-      "userId": "usr_founder_aarushi",
-      "authorName": "Priya Nandan (Illustrative)",
-      "sprintId": "sp_groundwater",
-      "grownFromLabel": "Sprint: Groundwater Sensor (Benchmark)",
+      "authorId": "usr_priya_nandan",
+      "userId": "usr_priya_nandan",
+      "authorName": "Priya Nandan",
+      "sprintId": null,
+      "parentEntryId": null,
+      "grownFromLabel": "Sprint: Groundwater Sensor",
       "title": "Why my groundwater model kept overfitting on rainy days",
       "content": "### The Problem\nWhen evaluating our groundwater aquifer prediction model across 14 monitoring boreholes, we noticed validation loss plummeted during dry weeks but spiked violently by +380% during heavy precipitation events.\n\n### The Root Cause\nInspection of raw sensor telemetry revealed that three optical turbidity probes had cracked rubber seals. Rainwater seepage caused micro-droplets on the lens, creating synthetic high-turbidity pulses that the gradient boosting model interpreted as dramatic aquifer recharge events.\n\n```python\n# Isolated drift script snippet\nimport pandas as pd\nimport numpy as np\n\ndef check_turbidity_residual(df):\n    rain_mask = df['precip_mm'] > 5.0\n    return df.loc[rain_mask, 'turbidity_ntu'].std() / df.loc[~rain_mask, 'turbidity_ntu'].std()\n```\n\n### Resolution & Takeaway\nWe replaced the optical seals with vulcanized nitrile O-rings and added an automated drift rejection filter that discards single-point spikes that violate physical flow dynamics. The model stabilized with RMSE < 0.08 m across all weather conditions.",
       "bodyMarkdown": "### The Problem\nWhen evaluating our groundwater aquifer prediction model across 14 monitoring boreholes, we noticed validation loss plummeted during dry weeks but spiked violently by +380% during heavy precipitation events.\n\n### The Root Cause\nInspection of raw sensor telemetry revealed that three optical turbidity probes had cracked rubber seals. Rainwater seepage caused micro-droplets on the lens, creating synthetic high-turbidity pulses that the gradient boosting model interpreted as dramatic aquifer recharge events.\n\n```python\n# Isolated drift script snippet\nimport pandas as pd\nimport numpy as np\n\ndef check_turbidity_residual(df):\n    rain_mask = df['precip_mm'] > 5.0\n    return df.loc[rain_mask, 'turbidity_ntu'].std() / df.loc[~rain_mask, 'turbidity_ntu'].std()\n```\n\n### Resolution & Takeaway\nWe replaced the optical seals with vulcanized nitrile O-rings and added an automated drift rejection filter that discards single-point spikes that violate physical flow dynamics. The model stabilized with RMSE < 0.08 m across all weather conditions.",
@@ -106,66 +219,259 @@
       "branches": [],
       "moderationStatus": "approved",
       "isPublic": true,
-      "isIllustrative": true,
+      "isIllustrative": false,
       "coverImageUrl": null,
       "readingTimeMinutes": 3,
       "viewCount": 142,
       "isFeatured": false,
       "isFounderPost": false,
       "status": "published",
-      "createdAt": "2026-09-18T14:30:00Z"
+      "createdAt": "2026-09-18T14:30:00Z",
+      "updatedAt": null
+    },
+    {
+      "id": "entry_thermal_vent",
+      "authorId": "usr_ines_falk",
+      "userId": "usr_ines_falk",
+      "authorName": "Ines Falk",
+      "sprintId": null,
+      "parentEntryId": null,
+      "grownFromLabel": "Sprint: Decentralized Fault Detection",
+      "title": "First failed prototype of the fault-detection board",
+      "content": "### Prototype Teardown\nOur team field-tested Rev A of the grid fault detector in an unconditioned solar inverter bay in Phoenix. Ambient temperatures inside the metal junction box exceeded 48°C.\n\n### Failure Analysis\nBecause our rapid prototype housing was printed with solid PETG walls and no convection chimney, heat generated by the onboard 24V step-down buck converter had nowhere to dissipate. Junction temperatures on the ADS1115 analog-to-digital converter reached 84°C after six hours, triggering thermal shutdown.\n\n### Rev B Modifications\n1. Added staggered hexagonal vent chimneys at top and bottom of the housing.\n2. Coupled the regulator to an anodized aluminum spreader plate with thermal pad interface.\n3. Swapped to high-Tg polycarbonate-CF blend.\n\nTemperature plateaued safely at 54°C in torture chamber validation.",
+      "bodyMarkdown": "### Prototype Teardown\nOur team field-tested Rev A of the grid fault detector in an unconditioned solar inverter bay in Phoenix. Ambient temperatures inside the metal junction box exceeded 48°C.\n\n### Failure Analysis\nBecause our rapid prototype housing was printed with solid PETG walls and no convection chimney, heat generated by the onboard 24V step-down buck converter had nowhere to dissipate. Junction temperatures on the ADS1115 analog-to-digital converter reached 84°C after six hours, triggering thermal shutdown.\n\n### Rev B Modifications\n1. Added staggered hexagonal vent chimneys at top and bottom of the housing.\n2. Coupled the regulator to an anodized aluminum spreader plate with thermal pad interface.\n3. Swapped to high-Tg polycarbonate-CF blend.\n\nTemperature plateaued safely at 54°C in torture chamber validation.",
+      "summarySnippet": "The 3D-printed enclosure trapped ambient heat and cooked the ADC sensor by hour six. Redesigned the vent pattern and swapped to an aluminum heat spreader.",
+      "teaser": "thermal_log.csv → 84°C at t+6h, spec max 65°C",
+      "domain": "hardware",
+      "entryType": "teardown",
+      "tags": [
+        "hardware",
+        "pcb",
+        "thermal",
+        "cad"
+      ],
+      "branches": [],
+      "moderationStatus": "approved",
+      "isPublic": true,
+      "isIllustrative": false,
+      "coverImageUrl": null,
+      "readingTimeMinutes": 4,
+      "viewCount": 98,
+      "isFeatured": false,
+      "isFounderPost": false,
+      "status": "published",
+      "createdAt": "2026-09-22T09:15:00Z",
+      "updatedAt": null
+    },
+    {
+      "id": "entry_budget_drift",
+      "authorId": "usr_tariq_vance",
+      "userId": "usr_tariq_vance",
+      "authorName": "Tariq Vance",
+      "sprintId": null,
+      "parentEntryId": null,
+      "grownFromLabel": "Sprint: City Budget Explorer",
+      "title": "A dataset that surprised me: the line-items don't sum to the total",
+      "content": "### The Anomaly\nWhile parsing open data extracts for the City Budget Explorer, our automated checksum pipeline threw continuous balance validation errors. The declared municipal total was $58.4M, but summing the departmental sub-tables produced only $56.1M.\n\n### The Investigation\nAfter auditing each capital allocation line item, we discovered that off-balance contingency fund expenditures were included in the summary headline figure but excluded from the department-level breakdown CSV.\n\n```javascript\n// Automated reconciliation validator\nconst subtotal = rows.reduce((acc, r) => acc + Number(r.amount), 0);\nconst discrepancy = Math.abs(subtotal - summaryTotal);\nif (discrepancy > 1000) {\n  reportDiscrepancy({ expected: summaryTotal, actual: subtotal, delta: discrepancy });\n}\n```\n\n### Public Impact\nWe published our automated reconciliation audit to the city comptroller's public comments desk. Two weeks later, the data portal released an amended export format documenting the capital reserve lines.",
+      "bodyMarkdown": "### The Anomaly\nWhile parsing open data extracts for the City Budget Explorer, our automated checksum pipeline threw continuous balance validation errors. The declared municipal total was $58.4M, but summing the departmental sub-tables produced only $56.1M.\n\n### The Investigation\nAfter auditing each capital allocation line item, we discovered that off-balance contingency fund expenditures were included in the summary headline figure but excluded from the department-level breakdown CSV.\n\n```javascript\n// Automated reconciliation validator\nconst subtotal = rows.reduce((acc, r) => acc + Number(r.amount), 0);\nconst discrepancy = Math.abs(subtotal - summaryTotal);\nif (discrepancy > 1000) {\n  reportDiscrepancy({ expected: summaryTotal, actual: subtotal, delta: discrepancy });\n}\n```\n\n### Public Impact\nWe published our automated reconciliation audit to the city comptroller's public comments desk. Two weeks later, the data portal released an amended export format documenting the capital reserve lines.",
+      "summarySnippet": "The city's published budget PDF and its open data export disagree by 4%. Wrote an automated reconciliation script before touching any user interface.",
+      "teaser": "reconcile.js → drift: +$2.3M unattributed capital allocations",
+      "domain": "civic",
+      "entryType": "field-report",
+      "tags": [
+        "civic-data",
+        "open-data",
+        "budget",
+        "audit"
+      ],
+      "branches": [],
+      "moderationStatus": "approved",
+      "isPublic": true,
+      "isIllustrative": false,
+      "coverImageUrl": null,
+      "readingTimeMinutes": 3,
+      "viewCount": 165,
+      "isFeatured": false,
+      "isFounderPost": false,
+      "status": "published",
+      "createdAt": "2026-09-25T11:45:00Z",
+      "updatedAt": null
+    },
+    {
+      "id": "entry_screen_touch",
+      "authorId": "usr_marcus_webb",
+      "userId": "usr_marcus_webb",
+      "authorName": "Marcus Webb",
+      "sprintId": null,
+      "parentEntryId": null,
+      "grownFromLabel": "Sprint: Adaptive Reading Tutor",
+      "title": "The small fix that made the tutor usable on a cracked screen",
+      "content": "### Field Testing Reality\nIn lab testing on iPads and Chrome simulated touch displays, our phonics exercise buttons passed all accessibility guidelines. But when we deployed to a public primary school in Nairobi with 20 donated 7-inch Android tablets, half had hairline cracks across the lower digitizer glass.\n\n### The Fix\nInstead of requiring users to hit exact visual bounding boxes, we implemented touch slop expansion using CSS pseudo-elements and an invisible 48px hit grid. Even with partial touch latency, tap targets register cleanly.\n\n```css\n.phonics-target {\n  position: relative;\n  min-height: 48px !important;\n}\n.phonics-target::after {\n  content: \"\";\n  position: absolute;\n  inset: -10px;\n}\n```\n\nLesson learned: Always test educational software on low-cost and refurbished hardware under actual classroom lighting.",
+      "bodyMarkdown": "### Field Testing Reality\nIn lab testing on iPads and Chrome simulated touch displays, our phonics exercise buttons passed all accessibility guidelines. But when we deployed to a public primary school in Nairobi with 20 donated 7-inch Android tablets, half had hairline cracks across the lower digitizer glass.\n\n### The Fix\nInstead of requiring users to hit exact visual bounding boxes, we implemented touch slop expansion using CSS pseudo-elements and an invisible 48px hit grid. Even with partial touch latency, tap targets register cleanly.\n\n```css\n.phonics-target {\n  position: relative;\n  min-height: 48px !important;\n}\n.phonics-target::after {\n  content: \"\";\n  position: absolute;\n  inset: -10px;\n}\n```\n\nLesson learned: Always test educational software on low-cost and refurbished hardware under actual classroom lighting.",
+      "summarySnippet": "Touch targets were fine in the desktop simulator but unusable on donated classroom tablets with damaged digitizers. Expanding target hitboxes solved it.",
+      "teaser": "tutor.css:212 → min-height: 48px !important; margin: 8px;",
+      "domain": "education",
+      "entryType": "field-report",
+      "tags": [
+        "accessibility",
+        "tablets",
+        "education",
+        "css"
+      ],
+      "branches": [],
+      "moderationStatus": "approved",
+      "isPublic": true,
+      "isIllustrative": false,
+      "coverImageUrl": null,
+      "readingTimeMinutes": 3,
+      "viewCount": 112,
+      "isFeatured": false,
+      "isFounderPost": false,
+      "status": "published",
+      "createdAt": "2026-09-28T08:00:00Z",
+      "updatedAt": null
+    },
+    {
+      "id": "entry_offline_conflict",
+      "authorId": "usr_dr__rohan_malhotra",
+      "userId": "usr_dr__rohan_malhotra",
+      "authorName": "Dr. Rohan Malhotra",
+      "sprintId": null,
+      "parentEntryId": null,
+      "grownFromLabel": "Sprint: Pediatric Spirometer",
+      "title": "Post-mortem: our offline sync merge conflicts in rural clinics",
+      "content": "### Incident Summary\nDuring field trials across three sub-district clinics without reliable cellular coverage, nurses recorded pediatric spirometry measurements on battery-powered field terminals. When clinics reconnected to the central server in the evening, last-write-wins timestamp replication silently overwrote afternoon inhalation flow curves.\n\n### Architectural Migration\nWe replaced timestamp-based REST sync with Automerge Conflict-Free Replicated Data Types (CRDTs). Every spirometry run is represented as an append-only delta event with cryptographic vector clocks.\n\n### Results\nMerge conflicts dropped from an average of 40 per day to zero. Even when two nurses enter patient vitals simultaneously while disconnected, both observations merge cleanly without data loss.",
+      "bodyMarkdown": "### Incident Summary\nDuring field trials across three sub-district clinics without reliable cellular coverage, nurses recorded pediatric spirometry measurements on battery-powered field terminals. When clinics reconnected to the central server in the evening, last-write-wins timestamp replication silently overwrote afternoon inhalation flow curves.\n\n### Architectural Migration\nWe replaced timestamp-based REST sync with Automerge Conflict-Free Replicated Data Types (CRDTs). Every spirometry run is represented as an append-only delta event with cryptographic vector clocks.\n\n### Results\nMerge conflicts dropped from an average of 40 per day to zero. Even when two nurses enter patient vitals simultaneously while disconnected, both observations merge cleanly without data loss.",
+      "summarySnippet": "Two clinic nurses editing the same patient trial record offline with no network coordinator. Migrated to deterministic conflict-free replicated data types.",
+      "teaser": "sync.md → conflicts/day dropped from 40 to 0 after CRDT migration",
+      "domain": "health",
+      "entryType": "post-mortem",
+      "tags": [
+        "crdt",
+        "offline-first",
+        "health",
+        "sync"
+      ],
+      "branches": [],
+      "moderationStatus": "approved",
+      "isPublic": true,
+      "isIllustrative": false,
+      "coverImageUrl": null,
+      "readingTimeMinutes": 3,
+      "viewCount": 6,
+      "isFeatured": false,
+      "isFounderPost": false,
+      "status": "published",
+      "createdAt": "2026-09-05T16:20:00Z",
+      "updatedAt": null
+    },
+    {
+      "id": "entry_radar_speckle",
+      "authorId": "usr_deshi_osei",
+      "userId": "usr_deshi_osei",
+      "authorName": "Deshi Osei",
+      "sprintId": null,
+      "parentEntryId": null,
+      "grownFromLabel": "Sprint: SAR Canopy Change Detection",
+      "title": "Filtering speckle noise in Sentinel-1 dual-pol backscatter over flooded mangroves",
+      "content": "### Technical Bottleneck\nSynthetic Aperture Radar (SAR) Sentinel-1 C-band backscatter penetrates cloud cover but suffers from severe speckle noise in intertidal mangrove forests. High tides create specular reflectance surfaces that simulate complete canopy clearance in automated threshold classifiers.\n\n### Implementation\nWe built an adaptive spatial Lee filter combined with a localized tidal elevation mask derived from the Copernicus digital elevation model. If the backscatter drop coincides with lunar peak high tide, the change detector dampens sensitivity.\n\n```python\n# Enhanced Lee speckle suppression\ndef lee_filter(img, win_size=5):\n    mean = uniform_filter(img, win_size)\n    var = uniform_filter(img**2, win_size) - mean**2\n    weight = var / (var + np.mean(var))\n    return mean + weight * (img - mean)\n```\n\nFalse-positive mangrove clearing alerts were reduced by 72% across the Niger Delta test corridor.",
+      "bodyMarkdown": "### Technical Bottleneck\nSynthetic Aperture Radar (SAR) Sentinel-1 C-band backscatter penetrates cloud cover but suffers from severe speckle noise in intertidal mangrove forests. High tides create specular reflectance surfaces that simulate complete canopy clearance in automated threshold classifiers.\n\n### Implementation\nWe built an adaptive spatial Lee filter combined with a localized tidal elevation mask derived from the Copernicus digital elevation model. If the backscatter drop coincides with lunar peak high tide, the change detector dampens sensitivity.\n\n```python\n# Enhanced Lee speckle suppression\ndef lee_filter(img, win_size=5):\n    mean = uniform_filter(img, win_size)\n    var = uniform_filter(img**2, win_size) - mean**2\n    weight = var / (var + np.mean(var))\n    return mean + weight * (img - mean)\n```\n\nFalse-positive mangrove clearing alerts were reduced by 72% across the Niger Delta test corridor.",
+      "summarySnippet": "Water specular reflections caused false-positive canopy drop alerts in tidal zones. Implemented an enhanced Lee filter with adaptive spatial windowing.",
+      "teaser": "sar_filter.py → false alarm rate reduced by 72% in intertidal zones",
+      "domain": "forestry",
+      "entryType": "sprint-update",
+      "tags": [
+        "sar",
+        "radar",
+        "mangroves",
+        "gis",
+        "python"
+      ],
+      "branches": [],
+      "moderationStatus": "approved",
+      "isPublic": true,
+      "isIllustrative": false,
+      "coverImageUrl": null,
+      "readingTimeMinutes": 4,
+      "viewCount": 189,
+      "isFeatured": false,
+      "isFounderPost": false,
+      "status": "published",
+      "createdAt": "2026-10-05T10:10:00Z",
+      "updatedAt": null
     }
   ],
-  "applications": [],
+  "applications": [
+    {
+      "id": "app_1797836186946",
+      "fullName": "Dr. Jane Vance",
+      "email": "jane.vance@ecology.org",
+      "role": "problem_holder",
+      "domain": "climate",
+      "proofOfWorkLink": "",
+      "motivationNote": "Field testing coastal salinity data.",
+      "coverNote": "Field testing coastal salinity data.",
+      "status": "pending_review",
+      "reviewerNotes": "",
+      "reviewedBy": null,
+      "reviewedAt": null,
+      "callId": null,
+      "builderId": null,
+      "appliedAt": "2026-12-21T06:56:26.946Z",
+      "submittedAt": "2026-12-21T06:56:26.946Z",
+      "createdAt": "2026-12-21T06:56:26.946Z",
+      "updatedAt": null
+    }
+  ],
   "moderation_queue": [
     {
-      "id": "mod_1795203811976",
+      "id": "mod_1797836186949",
       "entityType": "application",
-      "entityId": "app_1795203811971",
+      "entityId": "app_1797836186946",
       "status": "pending",
       "flaggedReason": "application_intake",
       "submittedBy": null,
       "reviewedBy": null,
       "decisionNote": null,
-      "createdAt": "2026-11-20T19:43:31.976Z",
+      "createdAt": "2026-12-21T06:56:26.949Z",
       "reviewedAt": null
     },
     {
-      "id": "mod_1795203811836",
+      "id": "mod_1797836186885",
       "entityType": "build_call",
-      "entityId": "call_1795203811834",
+      "entityId": "call_1797836186883",
       "status": "approved",
       "flaggedReason": "new_submission",
       "submittedBy": "usr_org_holder",
       "reviewedBy": "usr_mod",
       "decisionNote": "Verified problem holder identity and pilot budget allocation.",
-      "createdAt": "2026-11-20T19:43:31.836Z",
-      "reviewedAt": "2026-11-20T19:43:31.869Z",
-      "updatedAt": "2026-11-20T19:43:31.875Z"
+      "createdAt": "2026-12-21T06:56:26.885Z",
+      "reviewedAt": "2026-12-21T06:56:26.899Z",
+      "updatedAt": "2026-12-21T06:56:26.902Z"
     }
   ],
   "audit_events": [
     {
-      "id": "aud_1795203812270_xbgmb",
+      "id": "aud_1797836187076_c5i93",
       "eventType": "notebook.deleted_by_staff",
       "actorId": "usr_founder_aarushi",
       "actorRole": "registered_user",
       "targetEntityType": "notebook_entry",
-      "targetEntityId": "entry_1795203812215",
+      "targetEntityId": "entry_1797836187046",
       "payload": {
         "title": "Decentralized Microgrid Frequency Drift Calibration",
         "entryType": "article"
       },
       "ipAddress": null,
-      "createdAt": "2026-11-20T19:43:32.270Z"
+      "createdAt": "2026-12-21T06:56:27.076Z"
     },
     {
-      "id": "aud_1795203812241_vl6ep",
+      "id": "aud_1797836187061_j21yz",
       "eventType": "notebook.updated_by_staff",
       "actorId": "usr_founder_aarushi",
       "actorRole": "registered_user",
       "targetEntityType": "notebook_entry",
-      "targetEntityId": "entry_1795203812215",
+      "targetEntityId": "entry_1797836187046",
       "payload": {
         "updates": [
           "readingTimeMinutes",
@@ -174,15 +480,15 @@
         ]
       },
       "ipAddress": null,
-      "createdAt": "2026-11-20T19:43:32.241Z"
+      "createdAt": "2026-12-21T06:56:27.061Z"
     },
     {
-      "id": "aud_1795203812221_82n42",
+      "id": "aud_1797836187048_5w4t7",
       "eventType": "notebook.created_by_staff",
       "actorId": "usr_founder_aarushi",
       "actorRole": "registered_user",
       "targetEntityType": "notebook_entry",
-      "targetEntityId": "entry_1795203812215",
+      "targetEntityId": "entry_1797836187046",
       "payload": {
         "title": "Decentralized Microgrid Frequency Drift Calibration",
         "domain": "climate",
@@ -190,24 +496,24 @@
         "isFounderPost": true
       },
       "ipAddress": null,
-      "createdAt": "2026-11-20T19:43:32.221Z"
+      "createdAt": "2026-12-21T06:56:27.048Z"
     },
     {
-      "id": "aud_1795203812205_kfvv5",
+      "id": "aud_1797836187041_ekhei",
       "eventType": "match.manual_curated",
       "actorId": "usr_founder_aarushi",
       "actorRole": "registered_user",
       "targetEntityType": "match",
-      "targetEntityId": "mat_man_1795203812200",
+      "targetEntityId": "mat_man_1797836187039",
       "payload": {
         "initiatorId": "usr_founder_aarushi",
         "recipientId": "usr_water_ngo"
       },
       "ipAddress": null,
-      "createdAt": "2026-11-20T19:43:32.205Z"
+      "createdAt": "2026-12-21T06:56:27.041Z"
     },
     {
-      "id": "aud_1795203812182_egfyz",
+      "id": "aud_1797836187032_zbb5e",
       "eventType": "settings.updated",
       "actorId": "usr_founder_aarushi",
       "actorRole": "registered_user",
@@ -222,29 +528,29 @@
         }
       },
       "ipAddress": null,
-      "createdAt": "2026-11-20T19:43:32.182Z"
+      "createdAt": "2026-12-21T06:56:27.032Z"
     },
     {
-      "id": "aud_1795203812158_4qxdn",
+      "id": "aud_1797836187022_rj3ue",
       "eventType": "build_call.deleted_by_staff",
       "actorId": "usr_founder_aarushi",
       "actorRole": "registered_user",
       "targetEntityType": "build_call",
-      "targetEntityId": "call_1795203812115",
+      "targetEntityId": "call_1797836187008",
       "payload": {
         "title": "Decentralized Grid Frequency Sensor",
         "domain": "energy"
       },
       "ipAddress": null,
-      "createdAt": "2026-11-20T19:43:32.158Z"
+      "createdAt": "2026-12-21T06:56:27.023Z"
     },
     {
-      "id": "aud_1795203812143_hx81y",
+      "id": "aud_1797836187018_9ea02",
       "eventType": "build_call.updated_by_staff",
       "actorId": "usr_founder_aarushi",
       "actorRole": "registered_user",
       "targetEntityType": "build_call",
-      "targetEntityId": "call_1795203812115",
+      "targetEntityId": "call_1797836187008",
       "payload": {
         "updates": [
           "status",
@@ -253,95 +559,95 @@
         ]
       },
       "ipAddress": null,
-      "createdAt": "2026-11-20T19:43:32.143Z"
+      "createdAt": "2026-12-21T06:56:27.018Z"
     },
     {
-      "id": "aud_1795203812121_mobs9",
+      "id": "aud_1797836187010_v24zq",
       "eventType": "build_call.created_by_staff",
       "actorId": "usr_founder_aarushi",
       "actorRole": "registered_user",
       "targetEntityType": "build_call",
-      "targetEntityId": "call_1795203812115",
+      "targetEntityId": "call_1797836187008",
       "payload": {
         "title": "Decentralized Grid Frequency Sensor",
         "domain": "energy",
         "status": "open"
       },
       "ipAddress": null,
-      "createdAt": "2026-11-20T19:43:32.121Z"
+      "createdAt": "2026-12-21T06:56:27.010Z"
     },
     {
-      "id": "aud_1795203812102_rvai4",
+      "id": "aud_1797836187004_fei5x",
       "eventType": "content.deleted_by_staff",
       "actorId": "usr_founder_aarushi",
       "actorRole": "registered_user",
       "targetEntityType": "content_item",
-      "targetEntityId": "cnt_1795203812065",
+      "targetEntityId": "cnt_1797836186991",
       "payload": {
         "contentKey": "call_solar_microgrid",
         "title": "Decentralized Microgrid Telemetry"
       },
       "ipAddress": null,
-      "createdAt": "2026-11-20T19:43:32.102Z"
+      "createdAt": "2026-12-21T06:56:27.005Z"
     },
     {
-      "id": "aud_1795203812085_hynin",
+      "id": "aud_1797836186997_5sn5r",
       "eventType": "content.published",
       "actorId": "usr_founder_aarushi",
       "actorRole": "registered_user",
       "targetEntityType": "content_item",
-      "targetEntityId": "cnt_1795203812065",
+      "targetEntityId": "cnt_1797836186991",
       "payload": {
         "contentKey": "call_solar_microgrid",
         "version": 2
       },
       "ipAddress": null,
-      "createdAt": "2026-11-20T19:43:32.086Z"
+      "createdAt": "2026-12-21T06:56:26.997Z"
     },
     {
-      "id": "aud_1795203812068_cpwru",
+      "id": "aud_1797836186992_o6duc",
       "eventType": "content.draft_created",
       "actorId": "usr_founder_aarushi",
       "actorRole": "registered_user",
       "targetEntityType": "content_item",
-      "targetEntityId": "cnt_1795203812065",
+      "targetEntityId": "cnt_1797836186991",
       "payload": {
         "contentKey": "call_solar_microgrid"
       },
       "ipAddress": null,
-      "createdAt": "2026-11-20T19:43:32.068Z"
+      "createdAt": "2026-12-21T06:56:26.992Z"
     },
     {
-      "id": "aud_1795203812055_81paf",
+      "id": "aud_1797836186987_gc8v1",
       "eventType": "content.media_uploaded",
       "actorId": "usr_founder_aarushi",
       "actorRole": "registered_user",
       "targetEntityType": "media",
-      "targetEntityId": "content/1795203812045_sensor-diagram.png",
+      "targetEntityId": "content/1797836186981_sensor-diagram.png",
       "payload": {
         "mimeType": "image/png",
         "sizeBytes": 70,
         "provider": "local"
       },
       "ipAddress": null,
-      "createdAt": "2026-11-20T19:43:32.055Z"
+      "createdAt": "2026-12-21T06:56:26.987Z"
     },
     {
-      "id": "aud_1795203812026_wqrz5",
+      "id": "aud_1797836186972_qjd7p",
       "eventType": "role.grant",
       "actorId": "usr_founder_aarushi",
       "actorRole": "registered_user",
       "targetEntityType": "user",
-      "targetEntityId": "usr_1795203811379",
+      "targetEntityId": "usr_1797836186584",
       "payload": {
         "role": "approved_builder",
-        "targetEmail": "builder.1795203811322@canopy.test"
+        "targetEmail": "builder.1797836186532@canopy.test"
       },
       "ipAddress": null,
-      "createdAt": "2026-11-20T19:43:32.026Z"
+      "createdAt": "2026-12-21T06:56:26.972Z"
     },
     {
-      "id": "aud_1795203811987_i9lbw",
+      "id": "aud_1797836186955_k47bh",
       "eventType": "founder.bootstrap_granted",
       "actorId": "usr_founder_aarushi",
       "actorRole": "owner",
@@ -352,27 +658,27 @@
         "email": "canopy.connect.collaborate@gmail.com"
       },
       "ipAddress": null,
-      "createdAt": "2026-11-20T19:43:31.987Z"
+      "createdAt": "2026-12-21T06:56:26.955Z"
     },
     {
-      "id": "aud_1795203811963_u9mu2",
+      "id": "aud_1797836186942_ndf0r",
       "eventType": "notebook.created",
-      "actorId": "usr_1795203811379",
+      "actorId": "usr_1797836186584",
       "actorRole": "builder",
       "targetEntityType": "notebook_entry",
-      "targetEntityId": "entry_1795203811959",
+      "targetEntityId": "entry_1797836186940",
       "payload": {
         "title": "Sensor calibration under turbidity",
         "domain": "climate",
         "entryType": "post-mortem"
       },
       "ipAddress": "::1",
-      "createdAt": "2026-11-20T19:43:31.963Z"
+      "createdAt": "2026-12-21T06:56:26.942Z"
     },
     {
-      "id": "aud_1795203811941_8vud7",
+      "id": "aud_1797836186932_ww2j6",
       "eventType": "sprint.application_submitted",
-      "actorId": "usr_1795203811379",
+      "actorId": "usr_1797836186584",
       "actorRole": "builder",
       "targetEntityType": "sprint",
       "targetEntityId": "sp_groundwater_sample",
@@ -382,44 +688,44 @@
         "role": "Sensors Lead"
       },
       "ipAddress": "::1",
-      "createdAt": "2026-11-20T19:43:31.941Z"
+      "createdAt": "2026-12-21T06:56:26.932Z"
     },
     {
-      "id": "aud_1795203811879_aq1nr",
+      "id": "aud_1797836186903_gl2xn",
       "eventType": "moderation.approve",
       "actorId": "usr_mod",
       "actorRole": "moderator",
       "targetEntityType": "build_call",
-      "targetEntityId": "call_1795203811834",
+      "targetEntityId": "call_1797836186883",
       "payload": {
         "note": "Verified problem holder identity and pilot budget allocation.",
         "action": "approve"
       },
       "ipAddress": "::1",
-      "createdAt": "2026-11-20T19:43:31.879Z"
+      "createdAt": "2026-12-21T06:56:26.904Z"
     },
     {
-      "id": "aud_1795203811839_2vdul",
+      "id": "aud_1797836186888_gqix4",
       "eventType": "build_call.submitted",
       "actorId": "usr_org_holder",
       "actorRole": "problem_holder",
       "targetEntityType": "build_call",
-      "targetEntityId": "call_1795203811834",
+      "targetEntityId": "call_1797836186883",
       "payload": {
         "title": "Automated Soil Microgrid Sensor Hub",
         "domain": "climate"
       },
       "ipAddress": null,
-      "createdAt": "2026-11-20T19:43:31.839Z"
+      "createdAt": "2026-12-21T06:56:26.888Z"
     }
   ],
   "user_roles": [
     {
-      "id": "rol_1795203811983_8w0w",
+      "id": "rol_1797836186954_c03f",
       "userId": "usr_founder_aarushi",
       "role": "owner",
       "grantedBy": "system_founder_bootstrap",
-      "grantedAt": "2026-11-20T19:43:31.983Z"
+      "grantedAt": "2026-12-21T06:56:26.954Z"
     }
   ],
   "content_items": [
@@ -428,7 +734,7 @@
       "contentKey": "home.hero.headline",
       "contentType": "statement",
       "title": "Home Hero Headline",
-      "body": "If we can find love online, why not teammates?",
+      "body": "Where Capable People Build What Matters.",
       "summary": "Main landing page bold mission headline",
       "status": "published",
       "visibility": "public",
@@ -443,7 +749,7 @@
       "contentKey": "home.hero.subheadline",
       "contentType": "statement",
       "title": "Home Hero Subheadline",
-      "body": "Canopy is where builders, problem holders, and enablers come together and turn ideas into things that actually ship.",
+      "body": "Canopy connects engineers, researchers, and field specialists to scope, staff, and ship open climate & civic hardware and software.",
       "summary": "Landing page secondary explanation copy",
       "status": "published",
       "visibility": "public",
@@ -458,9 +764,9 @@
       "contentKey": "home.private_beta_banner",
       "contentType": "announcement",
       "title": "Private Beta Announcement Banner",
-      "body": "",
+      "body": "🌱 Private Beta Open: Cohort 1 submissions are being reviewed on a rolling basis.",
       "summary": "Banner appearing across all marketing headers",
-      "status": "draft",
+      "status": "published",
       "visibility": "public",
       "isIllustrative": false,
       "sortOrder": 3,
@@ -473,7 +779,7 @@
       "contentKey": "home.founder_quote",
       "contentType": "statement",
       "title": "Founder Perspective Quote",
-      "body": "\"I kept hearing the same frustration from brilliant people. So I started Canopy to close that gap: one Build Call, one sprint, one shipped project at a time.\"",
+      "body": "I kept hearing the same frustration from brilliant people: they wanted to work on things that genuinely mattered, but the machinery of grants, committee approvals, and credentialism kept them waiting. So I started Canopy to close that gap — one Build Call, one sprint, one shipped project at a time.",
       "summary": "Quote attributed to founder Aarushi Chatterjee",
       "status": "published",
       "visibility": "public",
@@ -488,7 +794,7 @@
       "contentKey": "sprint.hero.headline",
       "contentType": "statement",
       "title": "Sprint Hero Headline",
-      "body": "Where active problem statements become working prototypes.",
+      "body": "The clock is already ticking.",
       "summary": "Primary headline for Sprint countdown hero",
       "status": "published",
       "visibility": "public",
@@ -503,7 +809,7 @@
       "contentKey": "sprint.hero.subheadline",
       "contentType": "statement",
       "title": "Sprint Hero Subheadline",
-      "body": "The clock is already ticking.",
+      "body": "A real team. A visible deadline. A shipped prototype at the end. No month-long email chains.",
       "summary": "Secondary lede beneath sprint clock",
       "status": "published",
       "visibility": "public",
@@ -518,7 +824,7 @@
       "contentKey": "sprint.lede",
       "contentType": "statement",
       "title": "Sprint Lede Statement",
-      "body": "Two to four weeks, a visible clock, and a real squad. Active builders post what they are working on to recruit collaborators, while problem holders sponsor concrete challenges with research context and financial grants: no month-long email chains, just a team, a problem, and a date on the calendar.",
+      "body": "Two to four weeks, a visible clock, and a real squad.",
       "summary": "Sprint section narrative lede",
       "status": "published",
       "visibility": "public",
@@ -533,7 +839,7 @@
       "contentKey": "notebook.hero.headline",
       "contentType": "statement",
       "title": "Lab Notebook Hero Headline",
-      "body": "The Lab Notebook: Searchable, Citable, and Yours.",
+      "body": "The Lab Notebook",
       "summary": "Notebook hero title",
       "status": "published",
       "visibility": "public",
@@ -548,7 +854,7 @@
       "contentKey": "notebook.lede",
       "contentType": "statement",
       "title": "Lab Notebook Lede",
-      "body": "Not a highlight reel — the raw, honest record of how builders work: failed prototypes, surprise datasets, and the fix that finally worked. Browse open dev logs and field reports from active sprints, or read the Shipped Gallery: validated outcomes, measurable impact, and open-source releases you can actually build on.",
+      "body": "Every sprint ships something. The Notebook is where it lives — teardowns, field notes, and open schematics.",
       "summary": "Notebook narrative lede",
       "status": "published",
       "visibility": "public",
@@ -563,7 +869,7 @@
       "contentKey": "match.hero.headline",
       "contentType": "statement",
       "title": "Match Directory Hero Headline",
-      "body": "Finding the right teammate shouldn't feel like swiping through strangers.",
+      "body": "Find your squad. Build what matters.",
       "summary": "Match sandbox hero title",
       "status": "published",
       "visibility": "public",
@@ -578,7 +884,7 @@
       "contentKey": "match.lede",
       "contentType": "statement",
       "title": "Match Directory Lede",
-      "body": "It should feel like meeting someone at a workshop, realizing you both care about the same problem, and deciding to build together: high-context, not high-volume. A written note, read by a real person, who chooses.",
+      "body": "Match with intent, sprint with a team, and ship prototypes that matter.",
       "summary": "Match directory overview lede",
       "status": "published",
       "visibility": "public",
@@ -593,7 +899,7 @@
       "contentKey": "match.illustrative_example",
       "contentType": "example_notice",
       "title": "Illustrative Example Notice",
-      "body": "3 sample collaborator channels demonstrating active cycle matching",
+      "body": "Illustrative Example — This workspace demonstrates how Canopy works. It is not a live opportunity and is not accepting applications.",
       "summary": "Disclaimer badge on illustrative product loop demo",
       "status": "published",
       "visibility": "public",
@@ -608,7 +914,7 @@
       "contentKey": "apply.hero.headline",
       "contentType": "statement",
       "title": "Application Hero Headline",
-      "body": "Join Canopy",
+      "body": "Join the Canopy Fellowship",
       "summary": "Application page hero title",
       "status": "published",
       "visibility": "public",
@@ -660,7 +966,7 @@
       "description": "Default card pagination and listing limits for public directories",
       "updatedBy": "canopy.connect.collaborate@gmail.com",
       "createdAt": "2026-08-01T00:00:00Z",
-      "updatedAt": "2026-11-20T19:43:32.176Z"
+      "updatedAt": "2026-12-21T06:56:27.029Z"
     },
     {
       "key": "feature_flags",

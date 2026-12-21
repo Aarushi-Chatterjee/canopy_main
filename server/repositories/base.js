@@ -17,7 +17,17 @@ class BaseRepository {
   get client() {
     if (this.remoteDisabled) return null;
     if (process.env.CANOPY_ISOLATE_STORE === 'true' || process.env.NODE_ENV === 'test') return null;
+    if (!this.isStrictProduction() && global.__canopySupabaseCircuitUntil && Date.now() < global.__canopySupabaseCircuitUntil) {
+      return null;
+    }
     return isConfigured() ? supabase : null;
+  }
+
+  withTimeout(promise, ms = 2500) {
+    return Promise.race([
+      promise,
+      new Promise((_, reject) => setTimeout(() => reject(new Error(`Supabase ${this.tableName} query timed out after ${ms}ms`)), ms))
+    ]);
   }
 
   isStrictProduction() {
@@ -48,6 +58,9 @@ class BaseRepository {
     if (err.message && (err.message.includes('schema cache') || err.message.includes('relation') || err.message.includes('does not exist'))) {
       this.remoteDisabled = true;
     }
+    if (err.message && (err.message.includes('timed out') || err.message.includes('fetch failed') || err.message.includes('ECONNREFUSED'))) {
+      global.__canopySupabaseCircuitUntil = Date.now() + 60000;
+    }
     if (!this.hasWarned) {
       console.warn(`[Repository:${this.tableName}] Remote ${operation} deferred to resilient store:`, err.message);
       this.hasWarned = true;
@@ -67,7 +80,7 @@ class BaseRepository {
           query = query.order(options.order.column, { ascending: options.order.ascending ?? true });
         }
         if (options.limit) query = query.limit(options.limit);
-        const { data, error } = await query;
+        const { data, error } = await this.withTimeout(query);
         if (error) {
           this.handleFailure('find', error);
         } else if (Array.isArray(data)) {
@@ -96,7 +109,7 @@ class BaseRepository {
         for (const [col, val] of Object.entries(queryEq)) {
           query = query.eq(col, val);
         }
-        const { data, error } = await query.maybeSingle();
+        const { data, error } = await this.withTimeout(query.maybeSingle());
         if (error) {
           this.handleFailure('findOne', error);
         } else if (data) {

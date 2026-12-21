@@ -483,8 +483,6 @@
           <div class="sprint-hero-actions">
             <a href="#squadsSection" class="btn btn-stamp btn-sm">See Active Sprints &darr;</a>
             <button type="button" class="btn btn-ghost btn-sm" id="btnRecommendProjects"
-              onclick="runSprintRecommendations()">⚡ Recommend Projects for Me</button>
-            <button type="button" class="btn btn-ghost btn-sm" id="btnRecommendProjects"
               onclick="runSprintRecommendations()">Recommend Projects for Me</button>
             <a href="match.html" class="btn btn-ghost btn-sm">Match Teammates</a>
           </div>
@@ -630,7 +628,7 @@
                     <use href="#icon-bell" />
                   </svg> Notify next cycle</button>
                 <a href="post-call.html?mode=parallel&amp;ref=sp_groundwater" class="btn btn-ghost btn-sm"
-                  style="font-size:0.75rem;padding:4px 8px;text-decoration:none;">⚡ Form parallel track →</a>
+                  style="font-size:0.75rem;padding:4px 8px;text-decoration:none;">Form parallel track →</a>
                 <a href="post-call.html?mode=parallel&amp;ref=sp_groundwater" class="btn btn-ghost btn-sm"
                   style="font-size:0.75rem;padding:4px 8px;text-decoration:none;">Form parallel track →</a>
               </div>
@@ -914,7 +912,6 @@
       <button class="modal-close" id="closeDrawer" aria-label="Close drawer">✕</button>
     </div>
     <div class="drawer-auth-notice" id="drawerAuthNotice" style="display:none;">
-      <span class="drawer-auth-notice-icon">🌱</span>
       <div class="drawer-auth-notice-body">
         <strong>Sign in to send this note</strong>
         <p>Draft your note below. We'll connect it to your account on sign in.</p>
@@ -957,7 +954,6 @@
     </form>
   </div>
 
-  <div class="toast" id="toast">🌱 Note planted: we will be in touch soon.</div>
   <div class="toast" id="toast">Note planted: we will be in touch soon.</div>
 
   <script type="module" src="/src/main.js"></script>
@@ -1240,7 +1236,7 @@
           closePostSquad();
           const toast = document.getElementById('toast');
           if (toast) {
-            toast.textContent = '🌱 Working squad launched! Incoming candidate request logged in Notifications Corner (🔔).';
+            toast.textContent = 'Working squad launched! Incoming candidate request logged in Notifications Corner ().';
             toast.textContent = 'Working squad launched! Incoming candidate request logged in Notifications Corner.';
             toast.classList.add('show');
             setTimeout(() => toast.classList.remove('show'), 4500);

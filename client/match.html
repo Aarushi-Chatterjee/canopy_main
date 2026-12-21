@@ -307,7 +307,7 @@
           </div>
           <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
             <button type="button" class="btn btn-ghost" id="btnRunAiMatch" onclick="runAiMatchAnalysis()">
-              ⚡ Run AI Compatibility Match
+              Run AI Compatibility Match
               Run AI Compatibility Match
             </button>
             <button type="button" class="btn btn-stamp" onclick="openSquadIntakeModal()">
@@ -688,7 +688,6 @@
       <button class="modal-close" id="closeDrawer" aria-label="Close drawer">✕</button>
     </div>
     <div class="drawer-auth-notice" id="drawerAuthNotice" style="display:none;">
-      <span class="drawer-auth-notice-icon">🌱</span>
       <div class="drawer-auth-notice-body">
         <strong>Sign in to send this note</strong>
         <p>Draft your note below. We'll connect it to your account on sign in.</p>
@@ -731,7 +730,6 @@
     </form>
   </div>
 
-  <div class="toast" id="toast">🌱 Note planted: we will be in touch soon.</div>
   <div class="toast" id="toast">Note planted: we will be in touch soon.</div>
 
   <script type="module" src="/src/main.js"></script>
@@ -970,10 +968,8 @@
 
         myHandshakesList.innerHTML = all.map(m => {
           const isOutbound = m.direction === 'outbound';
-          let statusBadge = `<span class="growth-badge" data-stage="seed" style="padding:2px 8px;font-size:0.72rem;background:var(--status-pending-bg);color:var(--status-pending-text);border:1px solid var(--status-pending-border);">⏳ Awaiting Review</span>`;
           let statusBadge = `<span class="growth-badge" data-stage="seed" style="padding:2px 8px;font-size:0.72rem;background:var(--status-pending-bg);color:var(--status-pending-text);border:1px solid var(--status-pending-border);">Awaiting Review</span>`;
           if (m.status === 'connected' || m.status === 'accepted') {
-            statusBadge = `<span class="growth-badge" data-stage="shipped" style="padding:2px 8px;font-size:0.72rem;background:var(--status-success-bg);color:var(--status-success-text);border:1px solid var(--status-success-border);">✅ Connected</span>`;
             statusBadge = `<span class="growth-badge" data-stage="shipped" style="padding:2px 8px;font-size:0.72rem;background:var(--status-success-bg);color:var(--status-success-text);border:1px solid var(--status-success-border);">Connected</span>`;
           } else if (m.status === 'declined') {
             statusBadge = `<span class="growth-badge" style="padding:2px 8px;font-size:0.72rem;background:var(--status-resolved-bg);color:var(--status-resolved-text);">Resolved</span>`;
@@ -1000,7 +996,7 @@
                 </div>
                 ${statusBadge}
               </div>
-              ${callTitle ? `<div style="font-size:0.78rem;color:var(--forest);font-weight:600;margin-bottom:6px;">🎯 Call: ${callTitle}</div>` : ''}
+              ${callTitle ? `<div style="font-size:0.78rem;color:var(--forest);font-weight:600;margin-bottom:6px;">Call: ${callTitle}</div>` : ''}
               ${callTitle ? `<div style="font-size:0.78rem;color:var(--forest);font-weight:600;margin-bottom:6px;">Call: ${callTitle}</div>` : ''}
               <p style="font-size:0.8rem;color:var(--ink-soft);font-style:italic;margin:6px 0;line-height:1.35;">&ldquo;${noteSnippet}&rdquo;</p>
             </div>
@@ -1083,7 +1079,6 @@
             if (availPill) availPill.setAttribute('aria-pressed', 'true');
           }
           if (typeof showToast === 'function') {
-            showToast('🌱 Welcome back: your note is right where you left it.');
             showToast('Welcome back: your note is right where you left it.');
           }
         }, 200);
@@ -1317,7 +1312,7 @@
         const data = await res.json().catch(() => ({}));
 
         if (res.ok) {
-          alert('🌱 Squad Match Request Received! Our founding team will review your project and introduce matching co-builders via email.');
+          alert('Squad Match Request Received! Our founding team will review your project and introduce matching co-builders via email.');
           alert('Squad Match Request Received! Our founding team will review your project and introduce matching co-builders via email.');
           document.getElementById('squadMatchIntakeForm').reset();
           closeSquadIntakeModal();

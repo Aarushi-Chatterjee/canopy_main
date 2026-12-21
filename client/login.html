@@ -521,7 +521,6 @@
     </div>
   </main>
 
-  <div class="toast" id="toast">🌱 Welcome to Canopy.</div>
   <div class="toast" id="toast">Welcome to Canopy.</div>
 
   <!-- ============ FOOTER ============ -->
@@ -605,7 +604,7 @@
           btn.disabled = false;
           btn.style.opacity = '1';
           btn.innerHTML = origText;
-          showToast('⚠️ Unable to initiate Google Sign-In: ' + err.message);
+          showToast('Unable to initiate Google Sign-In: ' + err.message);
           showToast('Unable to initiate Google Sign-In: ' + err.message);
         }
       });
@@ -625,7 +624,7 @@
           loginAlert.innerHTML = `<div><strong>OAuth Provider Error:</strong> ${oauthError}</div>`;
           loginAlert.style.display = 'flex';
         }
-        showToast('⚠️ Google authentication rejected: ' + oauthError);
+        showToast('Google authentication rejected: ' + oauthError);
         showToast('Google authentication rejected: ' + oauthError);
         window.history.replaceState({}, document.title, window.location.pathname);
         return;
@@ -644,12 +643,12 @@
 
       if (payload) {
         if (passStatusStamp) passStatusStamp.textContent = 'Verifying Google Authentication...';
-        showToast('🌱 Verifying Google authentication credentials...');
+        showToast('Verifying Google authentication credentials...');
         showToast('Verifying Google authentication credentials...');
         try {
           const res = await auth.handleOAuthCallback(payload);
           if (passStatusStamp) passStatusStamp.textContent = 'Pass · Verified & Active';
-          showToast('🌱 Authentication successful: Welcome to Canopy.');
+          showToast('Authentication successful: Welcome to Canopy.');
           showToast('Authentication successful: Welcome to Canopy.');
           window.dispatchEvent(new Event('canopy:auth-changed'));
           const isStaff = res.user?.access?.roles?.some(r => ['owner', 'admin'].includes(r));
@@ -661,7 +660,7 @@
             loginAlert.innerHTML = `<div><strong>OAuth Failed:</strong> ${err.message}</div>`;
             loginAlert.style.display = 'flex';
           }
-          showToast('⚠️ Google authentication failed: ' + err.message);
+          showToast('Google authentication failed: ' + err.message);
           showToast('Google authentication failed: ' + err.message);
         }
       }
@@ -755,7 +754,7 @@
         loginAlert.style.display = 'block';
         loginAlert.innerHTML = `
         <div style="font-size:13px;line-height:1.5;">
-          <div style="font-weight:700;color:var(--forest);margin-bottom:6px;">🔑 Reset Passcode</div>
+          <div style="font-weight:700;color:var(--forest);margin-bottom:6px;">Reset Passcode</div>
           <div style="font-weight:700;color:var(--forest);margin-bottom:6px;">Reset Passcode</div>
           <p style="margin:0 0 8px 0;color:var(--ink-light);">Enter your verified email to dispatch a 6-digit reset code.</p>
           <div style="display:flex;gap:8px;margin-bottom:8px;">
@@ -791,7 +790,7 @@
             await auth.requestPasswordReset(targetEmail);
             loginAlert.innerHTML = `
             <div style="font-size:13px;line-height:1.5;">
-              <div style="font-weight:700;color:var(--forest);margin-bottom:6px;">✉️ Code Dispatched</div>
+              <div style="font-weight:700;color:var(--forest);margin-bottom:6px;">Code Dispatched</div>
               <div style="font-weight:700;color:var(--forest);margin-bottom:6px;">Code Dispatched</div>
               <p style="margin:0 0 8px 0;color:var(--ink-light);">A 6-digit reset code was dispatched to <strong>${targetEmail}</strong>.</p>
               <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:8px;">
@@ -846,14 +845,14 @@
                 loginAlert.className = 'status-alert status-alert-accepted';
                 loginAlert.innerHTML = `
                 <div style="font-size:13px;line-height:1.5;">
-                  <div style="font-weight:700;color:var(--forest);margin-bottom:4px;">✅ Passcode Updated</div>
+                  <div style="font-weight:700;color:var(--forest);margin-bottom:4px;">Passcode Updated</div>
                   <div style="font-weight:700;color:var(--forest);margin-bottom:4px;">Passcode Updated</div>
                   <p style="margin:0;color:var(--ink-light);">Your passcode was successfully updated. Sign in with your new passcode below.</p>
                 </div>
               `;
                 document.getElementById('loginEmail').value = targetEmail;
                 document.getElementById('loginPassword').value = newPass;
-                showToast('🌱 Passcode updated. You may now access your terminal.');
+                showToast('Passcode updated. You may now access your terminal.');
                 showToast('Passcode updated. You may now access your terminal.');
               } catch (err) {
                 confirmResetBtn.disabled = false;
@@ -879,7 +878,7 @@
       const pwd = document.getElementById('loginPassword').value;
 
       if (!email || !pwd) {
-        showToast('⚠️ Please provide both email and passcode.');
+        showToast('Please provide both email and passcode.');
         showToast('Please provide both email and passcode.');
         return;
       }
@@ -903,7 +902,7 @@
           otpSection.style.display = 'block';
           if (passStatusStamp) passStatusStamp.textContent = 'Verification Required';
           if (otpNotice) otpNotice.textContent = err.message || 'Verification is required. Enter your 6-digit code or request a new one below.';
-          showToast('⚠️ Verification required for ' + email);
+          showToast('Verification required for ' + email);
           showToast('Verification required for ' + email);
           otpSection.scrollIntoView({ behavior: 'smooth' });
           signInSubmitBtn.disabled = false;
@@ -924,7 +923,7 @@
           if (errSpan) errSpan.textContent = err.message || 'Invalid credentials or network unreachable.';
           loginAlert.style.display = 'flex';
         }
-        showToast('⚠️ ' + (err.message || 'Authentication failed.'));
+        showToast('' + (err.message || 'Authentication failed.'));
         showToast(err.message || 'Authentication failed.');
         document.getElementById('loginPassword').value = '';
         signInSubmitBtn.disabled = false;
@@ -949,26 +948,26 @@
       const portfolio = document.getElementById('regPortfolio').value.trim();
 
       if (!pendingEmail || !pendingEmail.includes('@')) {
-        showToast('⚠️ Please enter a valid email address.');
+        showToast('Please enter a valid email address.');
         showToast('Please enter a valid email address.');
         return;
       }
 
       if (!pwd || pwd.length < 8) {
-        showToast('⚠️ Passcode must be at least 8 characters long.');
+        showToast('Passcode must be at least 8 characters long.');
         showToast('Passcode must be at least 8 characters long.');
         return;
       }
 
       if (!displayName) {
-        showToast('⚠️ Please provide your full name or handle.');
+        showToast('Please provide your full name or handle.');
         showToast('Please provide your full name or handle.');
         document.getElementById('regDisplayName').focus();
         return;
       }
 
       if (!craft) {
-        showToast('⚠️ Please state your primary craft or technical focus.');
+        showToast('Please state your primary craft or technical focus.');
         showToast('Please state your primary craft or technical focus.');
         document.getElementById('regCraft').focus();
         return;
@@ -1000,7 +999,7 @@
         if (res.verificationNotice) {
           otpNotice.textContent = res.verificationNotice;
         }
-        showToast('🌱 Verification token dispatched to your inbox.');
+        showToast('Verification token dispatched to your inbox.');
         showToast('Verification token dispatched to your inbox.');
         signUpSubmitBtn.disabled = false;
         signUpSubmitBtn.innerHTML = origText;
@@ -1018,7 +1017,7 @@
           if (errSpan) errSpan.textContent = err.message || 'Unable to register.';
           loginAlert.style.display = 'flex';
         }
-        showToast('⚠️ ' + (err.message || 'Registration failed.'));
+        showToast('' + (err.message || 'Registration failed.'));
         showToast(err.message || 'Registration failed.');
         signUpSubmitBtn.disabled = false;
         signUpSubmitBtn.innerHTML = origText;
@@ -1028,7 +1027,7 @@
     verifyBtn.addEventListener('click', async () => {
       const targetEmail = (otpEmailInput?.value || pendingEmail || localStorage.getItem('canopy_pending_email') || '').trim();
       if (!targetEmail || !targetEmail.includes('@')) {
-        showToast('⚠️ Please enter the email address to verify.');
+        showToast('Please enter the email address to verify.');
         showToast('Please enter the email address to verify.');
         if (otpEmailInput) otpEmailInput.focus();
         return;
@@ -1036,7 +1035,7 @@
 
       const token = otpInput.value.trim();
       if (!token || token.length < 6) {
-        showToast('⚠️ Please enter the 6-digit verification code.');
+        showToast('Please enter the 6-digit verification code.');
         showToast('Please enter the 6-digit verification code.');
         otpInput.focus();
         return;
@@ -1050,14 +1049,14 @@
         const res = await auth.verifyOtp(targetEmail, token);
         localStorage.removeItem('canopy_pending_email');
         if (passStatusStamp) passStatusStamp.textContent = 'Pass · Verified & Active';
-        showToast('🌱 Pass successfully verified! Accessing Canopy...');
+        showToast('Pass successfully verified! Accessing Canopy...');
         showToast('Pass successfully verified! Accessing Canopy...');
         window.dispatchEvent(new Event('canopy:auth-changed'));
         const isStaff = res.user?.access?.roles?.some(r => ['owner', 'admin'].includes(r));
         const targetDest = resolveRedirectDest(isStaff);
         setTimeout(() => { window.location.href = targetDest; }, 900);
       } catch (err) {
-        showToast('⚠️ ' + (err.message || 'Verification failed.'));
+        showToast('' + (err.message || 'Verification failed.'));
         showToast(err.message || 'Verification failed.');
         verifyBtn.disabled = false;
         verifyBtn.innerHTML = origText;
@@ -1068,7 +1067,7 @@
       resendOtpBtn.addEventListener('click', async () => {
         const targetEmail = (otpEmailInput?.value || pendingEmail || localStorage.getItem('canopy_pending_email') || '').trim();
         if (!targetEmail || !targetEmail.includes('@')) {
-          showToast('⚠️ Please enter a valid email address to resend the code.');
+          showToast('Please enter a valid email address to resend the code.');
           showToast('Please enter a valid email address to resend the code.');
           if (otpEmailInput) otpEmailInput.focus();
           return;
@@ -1078,11 +1077,11 @@
         resendOtpBtn.textContent = 'Dispatching...';
         try {
           const res = await auth.resendVerification(targetEmail);
-          showToast('🌱 ' + (res.message || 'Fresh verification code dispatched.'));
+          showToast('' + (res.message || 'Fresh verification code dispatched.'));
           showToast(res.message || 'Fresh verification code dispatched.');
           if (otpNotice) otpNotice.textContent = res.message || `A fresh 6-digit verification code was sent to ${targetEmail}.`;
         } catch (err) {
-          showToast('⚠️ ' + (err.message || 'Failed to dispatch verification code.'));
+          showToast('' + (err.message || 'Failed to dispatch verification code.'));
           showToast(err.message || 'Failed to dispatch verification code.');
         } finally {
           resendOtpBtn.disabled = false;

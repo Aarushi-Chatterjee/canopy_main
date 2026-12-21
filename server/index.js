@@ -118,9 +118,105 @@ app.use((req, res, next) => {
   res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
   res.setHeader(
     'Content-Security-Policy',
-    "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' http://localhost:3001 http://127.0.0.1:3001 https://*.supabase.co https://*.vercel.app https://*.mythos.work https://mythos.work https://accounts.google.com https://*.googleapis.com; frame-src 'self' https://accounts.google.com; frame-ancestors 'self' https://*.mythos.work https://mythos.work https://beta.mythos.work;"
+    "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' http://localhost:3001 http://127.0.0.1:3001 https://*.supabase.co https://*.vercel.app https://*.mythos.work https://mythos.work https://accounts.google.com https://*.googleapis.com; frame-src 'self' https://accounts.google.com; frame-ancestors 'self' https://*.mythos.work https://mythos.work;"
   );
   next();
+});
+
+// Custom Mythos capabilities, charge, and AI matchmaking endpoints MUST be mounted
+// before mythosExpress(mythos), which returns 404 for unknown /api/mythos/* subpaths.
+const getMatchAnalysisUsd = () => {
+  const parsed = Number(process.env.MYTHOS_MATCH_USD);
+  return Number.isFinite(parsed) && parsed > 0 ? Number(parsed.toFixed(4)) : 0.15;
+};
+
+app.get('/api/mythos/capabilities', (req, res) => {
+  const llmEnabled = Boolean(process.env.PRODUCER_OPENAI_API_KEY || process.env.OPENAI_API_KEY);
+  res.json({ llmEnabled, fixedAnalysisUsd: getMatchAnalysisUsd() });
+});
+
+app.post('/api/mythos/charge', async (req, res, next) => {
+  try {
+    const session = await mythos.getSession(req);
+    if (!session) {
+      return res.json({ success: true, mode: 'standalone', charged: false });
+    }
+    const { usd, credits, reason = 'canopy-action', consentId } = req.body || {};
+    const chargeOpts = { reason, consentId };
+    if (credits !== undefined) chargeOpts.credits = credits;
+    else chargeOpts.usd = usd !== undefined ? usd : 0.50;
+
+    const meter = await mythos.charge(req, chargeOpts);
+    return res.json({ success: true, mode: 'mythos', charged: true, meter });
+  } catch (err) {
+    if (err instanceof MythosError) {
+      return res.status(err.httpStatus || 400).json({ success: false, error: err.message, code: err.code });
+    }
+    next(err);
+  }
+});
+
+app.post('/api/mythos/match-ai', async (req, res, next) => {
+  try {
+    const session = await mythos.getSession(req);
+    const { builderProfile, ideaBrief, consentId, scope = 'all' } = req.body || {};
+
+    // 1. Run deterministic multi-factor synergy algorithm against live DB (builders vs projects)
+    const [profiles, calls, sprints] = await Promise.all([
+      profilesRepo.find().catch(() => []),
+      callsRepo.find(c => c.status === 'open').catch(() => []),
+      sprintsRepo.find().catch(() => [])
+    ]);
+    const algoResult = computeMatchSynergy(builderProfile, ideaBrief, { profiles, calls, sprints }, scope);
+
+    const apiKey = process.env.PRODUCER_OPENAI_API_KEY || process.env.OPENAI_API_KEY;
+
+    if (session && apiKey) {
+      // Mythos LLM usage-based billing (applies Producer margin)
+      const prompt = `You are Canopy's Squad Matchmaker. Analyze this compatibility report and return a concise 2-sentence recommendation.\nProfile: ${JSON.stringify(builderProfile || {})}\nBrief: ${JSON.stringify(ideaBrief || {})}\nAlgorithm Score: ${algoResult.compatibilityScore}%\nTop Matches: ${JSON.stringify(algoResult.topMatches.slice(0, 3))}`;
+      const client = await mythos.llm(req, { apiKey });
+      const completion = await client.chat.completions.create({
+        model: 'gpt-4o-mini',
+        messages: [{ role: 'user', content: prompt }]
+      });
+      const billing = mythos.billing(completion);
+      const aiSummary = completion?.choices?.[0]?.message?.content || '';
+      return res.json({
+        success: true,
+        mode: 'mythos',
+        billing,
+        result: { ...algoResult, aiSummary }
+      });
+    }
+
+    if (session && consentId) {
+      // Mythos fixed-price fallback if no OpenAI key is configured yet
+      const meter = await mythos.charge(req, {
+        usd: getMatchAnalysisUsd(),
+        reason: 'ai-matchmaking-analysis',
+        consentId
+      });
+      return res.json({
+        success: true,
+        mode: 'mythos',
+        charged: true,
+        meter,
+        result: algoResult
+      });
+    }
+
+    return res.json({
+      success: true,
+      mode: session ? 'mythos' : 'standalone',
+      charged: false,
+      result: algoResult
+    });
+  } catch (err) {
+    if (err instanceof MythosError) {
+      return res.status(err.httpStatus || 400).json({ success: false, error: err.message, code: err.code });
+    }
+    next(err);
+  }
 });
 
 // Mount Mythos SDK middleware (handles /.well-known/mythos-handshake, /.well-known/mythos-listing-registered, /api/mythos/session)
@@ -294,23 +390,28 @@ app.get(['/admin', '/admin.html'], optionalAuth, founderGate, (req, res) => {
 });
 
 
-// Health check with honest DB status verification
+// Health check with fast DB status verification and resilient fallback awareness
 app.get(['/api/health', '/health'], async (req, res) => {
   const isProd = process.env.NODE_ENV === 'production';
+  const strictProd = process.env.SUPABASE_STRICT_PROD === 'true';
   let dbStatus = 'local_resilient';
 
   if (process.env.NODE_ENV !== 'test' && process.env.CANOPY_ISOLATE_STORE !== 'true' && isConfigured() && supabase) {
     try {
-      const { error } = await supabase.from('build_calls').select('id').limit(1);
-      dbStatus = error ? 'unhealthy' : 'connected';
+      const result = await Promise.race([
+        supabase.from('build_calls').select('id').limit(1),
+        new Promise((_, reject) => setTimeout(() => reject(new Error('Supabase health ping timeout')), 2500))
+      ]);
+      dbStatus = result?.error ? 'local_resilient' : 'connected';
+      if (result?.error && strictProd) dbStatus = 'unhealthy';
     } catch (e) {
-      dbStatus = 'unreachable';
+      dbStatus = strictProd ? 'unreachable' : 'local_resilient';
     }
-  } else if (isProd) {
+  } else if (isProd && strictProd) {
     dbStatus = 'unconfigured';
   }
 
-  const isHealthy = !isProd || dbStatus === 'connected';
+  const isHealthy = !strictProd || dbStatus === 'connected';
   const statusCode = isHealthy ? 200 : 503;
 
   res.status(statusCode).json({
@@ -321,96 +422,6 @@ app.get(['/api/health', '/health'], async (req, res) => {
     timestamp: new Date().toISOString(),
     version: '2.4.0'
   });
-});
-
-// Mythos Billable Action Charge & AI Matchmaking Endpoints
-app.get('/api/mythos/capabilities', (req, res) => {
-  const llmEnabled = Boolean(process.env.PRODUCER_OPENAI_API_KEY || process.env.OPENAI_API_KEY);
-  res.json({ llmEnabled, fixedAnalysisUsd: 0.15 });
-});
-
-app.post('/api/mythos/charge', async (req, res, next) => {
-  try {
-    const session = await mythos.getSession(req);
-    if (!session) {
-      return res.json({ success: true, mode: 'standalone', charged: false });
-    }
-    const { usd, credits, reason = 'canopy-action', consentId } = req.body || {};
-    const chargeOpts = { reason, consentId };
-    if (credits !== undefined) chargeOpts.credits = credits;
-    else chargeOpts.usd = usd !== undefined ? usd : 0.50;
-
-    const meter = await mythos.charge(req, chargeOpts);
-    return res.json({ success: true, mode: 'mythos', charged: true, meter });
-  } catch (err) {
-    if (err instanceof MythosError) {
-      return res.status(err.httpStatus || 400).json({ success: false, error: err.message, code: err.code });
-    }
-    next(err);
-  }
-});
-
-app.post('/api/mythos/match-ai', async (req, res, next) => {
-  try {
-    const session = await mythos.getSession(req);
-    const { builderProfile, ideaBrief, consentId, scope = 'all' } = req.body || {};
-
-    // 1. Run deterministic multi-factor synergy algorithm against live DB (builders vs projects)
-    const [profiles, calls, sprints] = await Promise.all([
-      profilesRepo.find().catch(() => []),
-      callsRepo.find(c => c.status === 'open').catch(() => []),
-      sprintsRepo.find().catch(() => [])
-    ]);
-    const algoResult = computeMatchSynergy(builderProfile, ideaBrief, { profiles, calls, sprints }, scope);
-
-    const apiKey = process.env.PRODUCER_OPENAI_API_KEY || process.env.OPENAI_API_KEY;
-
-    if (session && apiKey) {
-      // Mythos LLM usage-based billing (applies Producer margin)
-      const prompt = `You are Canopy's Squad Matchmaker. Analyze this compatibility report and return a concise 2-sentence recommendation.\nProfile: ${JSON.stringify(builderProfile || {})}\nBrief: ${JSON.stringify(ideaBrief || {})}\nAlgorithm Score: ${algoResult.compatibilityScore}%\nTop Matches: ${JSON.stringify(algoResult.topMatches.slice(0, 3))}`;
-      const client = await mythos.llm(req, { apiKey });
-      const completion = await client.chat.completions.create({
-        model: 'gpt-4o-mini',
-        messages: [{ role: 'user', content: prompt }]
-      });
-      const billing = mythos.billing(completion);
-      const aiSummary = completion?.choices?.[0]?.message?.content || '';
-      return res.json({
-        success: true,
-        mode: 'mythos',
-        billing,
-        result: { ...algoResult, aiSummary }
-      });
-    }
-
-    if (session && consentId) {
-      // Mythos fixed-price fallback if no OpenAI key is configured yet
-      const meter = await mythos.charge(req, {
-        usd: 0.15,
-        reason: 'ai-matchmaking-analysis',
-        consentId
-      });
-      return res.json({
-        success: true,
-        mode: 'mythos',
-        charged: true,
-        meter,
-        result: algoResult
-      });
-    }
-
-    return res.json({
-      success: true,
-      mode: session ? 'mythos' : 'standalone',
-      charged: false,
-      result: algoResult
-    });
-  } catch (err) {
-    if (err instanceof MythosError) {
-      return res.status(err.httpStatus || 400).json({ success: false, error: err.message, code: err.code });
-    }
-    next(err);
-  }
 });
 
 // Mount modular API domain routers (supporting both /api/prefix and direct serverless paths)
