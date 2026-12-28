@@ -119,6 +119,21 @@ router.post('/register', authLimiter, async (req, res) => {
       throw profileErr;
     }
 
+    // Close open UX loop: if applicant was pre-approved before creating an account, grant their role automatically
+    try {
+      const { applications: appsRepo, userRoles: userRolesRepo } = require('../repositories');
+      const approvedApps = await appsRepo.find(a => a.email && a.email.toLowerCase().trim() === cleanEmail && a.status === 'approved');
+      if (approvedApps && approvedApps.length > 0) {
+        const app = approvedApps[0];
+        const approvedRole = app.role === 'problem_holder' ? 'approved_problem_holder'
+          : app.role === 'enabler' ? 'approved_enabler'
+            : 'approved_builder';
+        await userRolesRepo.grantRole(userId, approvedRole, 'system_preapproved');
+      }
+    } catch (roleSyncErr) {
+      console.warn('[Auth:Warning] Pre-approved role sync notice:', roleSyncErr.message);
+    }
+
     // Persist to remote storage to ensure cross-serverless container visibility
     await store.persistRemote();
 

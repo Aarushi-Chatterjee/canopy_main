@@ -161,7 +161,7 @@
               style="width:100%;padding:10px 12px;border:1px solid var(--card-edge);border-radius:6px;background:var(--paper);color:var(--ink);font-size:0.95rem;">
           </div>
 
-          <div class="field" id="appPasswordGroup">
+          <div class="field" id="appPasswordGroup" style="display:flex;flex-direction:column;gap:6px;">
             <label for="appPassword"
               style="font-size:0.76rem;text-transform:uppercase;letter-spacing:0.08em;font-weight:700;color:var(--ink-faint);">Password</label>
             <input type="password" id="appPassword" placeholder="8+ characters"
@@ -251,6 +251,74 @@
                 <option value="apac">APAC / IST (UTC+5:30 to +10)</option>
                 <option value="emea">EMEA (UTC+0 to +3)</option>
                 <option value="americas">Americas (UTC-8 to -3)</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:14px;">
+            <div class="field">
+              <label for="appExperience"
+                style="font-size:0.76rem;text-transform:uppercase;letter-spacing:0.08em;font-weight:700;color:var(--ink-faint);">Experience
+                Level</label>
+              <select id="appExperience"
+                style="width:100%;padding:10px 12px;border:1px solid var(--card-edge);border-radius:6px;background:var(--paper);color:var(--ink);font-size:0.92rem;">
+                <option value="student">Student / Early Builder</option>
+                <option value="1-3" selected>1–3 years building</option>
+                <option value="3-7">3–7 years (Mid-Senior)</option>
+                <option value="7+">7+ years (Lead / Principal)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="appCollabMode"
+                style="font-size:0.76rem;text-transform:uppercase;letter-spacing:0.08em;font-weight:700;color:var(--ink-faint);">Collaboration
+                Mode</label>
+              <select id="appCollabMode"
+                style="width:100%;padding:10px 12px;border:1px solid var(--card-edge);border-radius:6px;background:var(--paper);color:var(--ink);font-size:0.92rem;">
+                <option value="async" selected>Async-First</option>
+                <option value="hybrid">Hybrid (Async + Weekly Sync)</option>
+                <option value="live">Live Sprint Pairing</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:14px;">
+            <div class="field">
+              <label for="appGithub"
+                style="font-size:0.76rem;text-transform:uppercase;letter-spacing:0.08em;font-weight:700;color:var(--ink-faint);">GitHub
+                (optional)</label>
+              <input type="url" id="appGithub" placeholder="https://github.com/..."
+                style="width:100%;padding:10px 12px;border:1px solid var(--card-edge);border-radius:6px;background:var(--paper);color:var(--ink);font-size:0.95rem;">
+            </div>
+            <div class="field">
+              <label for="appLinkedin"
+                style="font-size:0.76rem;text-transform:uppercase;letter-spacing:0.08em;font-weight:700;color:var(--ink-faint);">LinkedIn
+                (optional)</label>
+              <input type="url" id="appLinkedin" placeholder="https://linkedin.com/in/..."
+                style="width:100%;padding:10px 12px;border:1px solid var(--card-edge);border-radius:6px;background:var(--paper);color:var(--ink);font-size:0.95rem;">
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:14px;">
+            <div class="field">
+              <label for="appStartDate"
+                style="font-size:0.76rem;text-transform:uppercase;letter-spacing:0.08em;font-weight:700;color:var(--ink-faint);">Earliest
+                Start Date</label>
+              <input type="date" id="appStartDate"
+                style="width:100%;padding:10px 12px;border:1px solid var(--card-edge);border-radius:6px;background:var(--paper);color:var(--ink);font-size:0.92rem;">
+            </div>
+            <div class="field">
+              <label for="appReferral"
+                style="font-size:0.76rem;text-transform:uppercase;letter-spacing:0.08em;font-weight:700;color:var(--ink-faint);">How
+                Did You Hear About Canopy?</label>
+              <select id="appReferral"
+                style="width:100%;padding:10px 12px;border:1px solid var(--card-edge);border-radius:6px;background:var(--paper);color:var(--ink);font-size:0.92rem;">
+                <option value="">Select an option (optional)</option>
+                <option value="word_of_mouth">Friend / Colleague</option>
+                <option value="social">X / LinkedIn / Social</option>
+                <option value="community">Discord / Forum / Community</option>
+                <option value="university">University / Lab</option>
+                <option value="search">Web Search</option>
+                <option value="other">Other</option>
               </select>
             </div>
           </div>
@@ -499,10 +567,16 @@
             const craft = document.getElementById('appCraft')?.value || 'software';
             const weeklyHours = document.getElementById('appHours')?.value || '10-20';
             const timezone = document.getElementById('appTimezone')?.value || 'async';
+            const experienceLevel = document.getElementById('appExperience')?.value || '1-3';
+            const collaborationMode = document.getElementById('appCollabMode')?.value || 'async';
+            const github = document.getElementById('appGithub')?.value.trim() || '';
+            const linkedin = document.getElementById('appLinkedin')?.value.trim() || '';
+            const startDate = document.getElementById('appStartDate')?.value || '';
+            const referralSource = document.getElementById('appReferral')?.value || '';
             const skillsRaw = document.getElementById('appSkills')?.value || '';
             const skills = skillsRaw.split(',').map(s => s.trim()).filter(Boolean);
-            await db.submitApplication({ fullName: name, name, email, role, domain, intent, craft, weeklyHours, timezone, skills, link, proofOfWorkLink: link, motivationNote: note, note });
-            db.saveProfile({ name, email, role, domain, intent, craft, weeklyHours, timezone, skills });
+            await db.submitApplication({ fullName: name, name, email, role, domain, intent, craft, weeklyHours, timezone, experienceLevel, collaborationMode, github, linkedin, startDate, referralSource, skills, link, proofOfWorkLink: link, motivationNote: note, note });
+            db.saveProfile({ name, email, role, domain, intent, craft, weeklyHours, timezone, experienceLevel, collaborationMode, github, linkedin, startDate, referralSource, skills });
             sessionStorage.removeItem(DRAFT_KEY);
 
             // 3. Render inline OTP verification card
@@ -579,10 +653,16 @@
           const craft = document.getElementById('appCraft')?.value || 'software';
           const weeklyHours = document.getElementById('appHours')?.value || '10-20';
           const timezone = document.getElementById('appTimezone')?.value || 'async';
+          const experienceLevel = document.getElementById('appExperience')?.value || '1-3';
+          const collaborationMode = document.getElementById('appCollabMode')?.value || 'async';
+          const github = document.getElementById('appGithub')?.value.trim() || '';
+          const linkedin = document.getElementById('appLinkedin')?.value.trim() || '';
+          const startDate = document.getElementById('appStartDate')?.value || '';
+          const referralSource = document.getElementById('appReferral')?.value || '';
           const skillsRaw = document.getElementById('appSkills')?.value || '';
           const skills = skillsRaw.split(',').map(s => s.trim()).filter(Boolean);
-          await db.submitApplication({ fullName: name, name, email, role, domain, intent, craft, weeklyHours, timezone, skills, link, proofOfWorkLink: link, motivationNote: note, note });
-          db.saveProfile({ name, email, role, domain, intent, craft, weeklyHours, timezone, skills });
+          await db.submitApplication({ fullName: name, name, email, role, domain, intent, craft, weeklyHours, timezone, experienceLevel, collaborationMode, github, linkedin, startDate, referralSource, skills, link, proofOfWorkLink: link, motivationNote: note, note });
+          db.saveProfile({ name, email, role, domain, intent, craft, weeklyHours, timezone, experienceLevel, collaborationMode, github, linkedin, startDate, referralSource, skills });
           sessionStorage.removeItem(DRAFT_KEY);
           if (toast) {
             toast.textContent = 'Application received: queued for curator review.';

@@ -295,6 +295,41 @@
             <input type="url" id="datasetAccessUrl" placeholder="https://...">
           </div>
 
+          <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:14px;">
+            <div class="field">
+              <label for="teamSize">Team Size Needed</label>
+              <select id="teamSize">
+                <option value="solo">Solo Builder (1)</option>
+                <option value="pair" selected>Pair (2 builders)</option>
+                <option value="squad">Squad (3–4 builders)</option>
+                <option value="flexible">Open / Flexible</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="kickoffDate">Target Kickoff Date</label>
+              <input type="date" id="kickoffDate">
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));gap:14px;">
+            <div class="field">
+              <label for="ipPreference">IP / License Preference</label>
+              <select id="ipPreference">
+                <option value="open_source" selected>Open Source (MIT / Apache)</option>
+                <option value="shared">Shared Ownership / Joint IP</option>
+                <option value="private">Organization Retained (Private)</option>
+                <option value="discuss">Discuss During Matching</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="callVisibility">Listing Visibility</label>
+              <select id="callVisibility">
+                <option value="public" selected>Public (All Visitors)</option>
+                <option value="approved_only">Approved Members Only</option>
+              </select>
+            </div>
+          </div>
+
           <!-- Needed Skills / Tags -->
           <div class="field">
             <label for="neededSkills">Skills Needed *</label>
@@ -705,6 +740,10 @@
         const desc = document.getElementById('callDesc').value.trim();
         const deliverable = document.getElementById('targetDeliverable').value.trim();
         const datasetUrl = document.getElementById('datasetAccessUrl').value.trim();
+        const teamSize = document.getElementById('teamSize')?.value || 'pair';
+        const kickoffDate = document.getElementById('kickoffDate')?.value || '';
+        const ipPreference = document.getElementById('ipPreference')?.value || 'open_source';
+        const visibility = document.getElementById('callVisibility')?.value || 'public';
         const skillsStr = document.getElementById('neededSkills').value.trim();
 
         const activePill = form.querySelector('.pill[aria-pressed="true"]');
@@ -726,6 +765,10 @@
             organizationSubtitle: orgSubtitle,
             contactChannel: email,
             contactEmail: email,
+            teamSize,
+            kickoffDate,
+            ipPreference,
+            visibility,
             problemStatement: desc,
             desc,
             targetDeliverable: deliverable,

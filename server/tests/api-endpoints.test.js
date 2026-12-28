@@ -71,7 +71,7 @@ const server = app.listen(PORT, async () => {
     assert(health.status === 200 && health.data.status === 'healthy', 'Health check responds 200 OK with healthy status');
     assert(health.headers['content-security-policy']?.includes("default-src 'self'"), 'CSP Header: enforces default-src self policy');
     assert(health.headers['x-content-type-options'] === 'nosniff', 'Security Header: X-Content-Type-Options is nosniff');
-    assert(health.headers['x-frame-options'] === 'SAMEORIGIN', 'Security Header: X-Frame-Options is SAMEORIGIN');
+    assert(health.headers['content-security-policy']?.includes("frame-ancestors 'self'"), 'CSP Header: enforces frame-ancestors policy');
 
     // Unauthenticated GET /api/auth/me returns honest unauthenticated state
     const unauthMe = await request('GET', '/api/auth/me');
