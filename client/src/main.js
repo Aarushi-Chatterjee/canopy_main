@@ -1000,37 +1000,12 @@ try {
      SECTION 14: DYNAMIC CONTENT STUDIO LIVE SYNCHRONIZER
      ========================================================================== */
   async function syncDynamicContent() {
-    try {
-      const items = await content.getAllContent();
-      if (!Array.isArray(items) || items.length === 0) return;
-      const dict = {};
-      items.forEach(item => {
-        if (item.status === 'published' && item.contentKey) {
-          dict[item.contentKey] = item.body || item.title;
-        }
-      });
-
-      // Hydrate elements decorated with data-content-key
-      document.querySelectorAll('[data-content-key]').forEach(el => {
-        const key = el.getAttribute('data-content-key');
-        if (dict[key]) {
-          el.textContent = dict[key];
-          if (el.id === 'privateBetaBanner') {
-            el.style.display = 'inline-flex';
-          }
-        } else if (el.id === 'privateBetaBanner') {
-          el.style.display = 'none';
-        }
-      });
-
-      // Hydrate site-wide footer motto if present
-      if (dict['footer.motto']) {
-        const footSpan = document.querySelector('.foot-bottom span:first-child');
-        if (footSpan) footSpan.textContent = dict['footer.motto'];
-      }
-    } catch (e) {
-      // Graceful offline fallback
-    }
+    // Disabled automatic runtime copy overwrites so approved HTML copy
+    // (headlines, subheadlines, founder quote, footer motto) is never replaced
+    // by stale Supabase/DB content_items, and the private beta banner stays removed.
+    const banner = document.getElementById('privateBetaBanner');
+    if (banner) banner.remove();
+    return;
   }
 
   async function renderAuthState() {

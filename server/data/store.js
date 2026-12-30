@@ -652,9 +652,6 @@ const store = {
             try {
               fs.writeFileSync(TMP_DB_FILE, JSON.stringify(parsed, null, 2), 'utf-8');
             } catch (_) { }
-            try {
-              fs.writeFileSync(DB_FILE, JSON.stringify(parsed, null, 2), 'utf-8');
-            } catch (_) { }
             return inMemoryDb;
           }
         }
