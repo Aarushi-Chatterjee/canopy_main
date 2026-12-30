@@ -117,16 +117,19 @@ function scorePair(source, target) {
 }
 
 function computeMatchSynergy(builderProfile = {}, ideaBrief = {}, pool = {}, scope = 'all') {
-  const { profiles = [], calls = [], sprints = [] } = pool;
+  const safeProfile = builderProfile && typeof builderProfile === 'object' ? builderProfile : {};
+  const safeBrief = ideaBrief && typeof ideaBrief === 'object' ? ideaBrief : {};
+  const safePool = pool && typeof pool === 'object' ? pool : {};
+  const { profiles = [], calls = [], sprints = [] } = safePool;
 
   const source = {
-    domain: builderProfile.primaryDomain || builderProfile.domain || ideaBrief.domain || 'climate',
-    role: builderProfile.role || 'builder',
-    craft: builderProfile.craft || '',
-    intent: builderProfile.intent || '',
-    weeklyHours: builderProfile.weeklyHours || '',
-    timezone: builderProfile.timezone || '',
-    skills: builderProfile.skills || builderProfile.skillTags || []
+    domain: safeProfile.primaryDomain || safeProfile.domain || safeBrief.domain || 'climate',
+    role: safeProfile.role || 'builder',
+    craft: safeProfile.craft || '',
+    intent: safeProfile.intent || '',
+    weeklyHours: safeProfile.weeklyHours || '',
+    timezone: safeProfile.timezone || '',
+    skills: safeProfile.skills || safeProfile.skillTags || []
   };
 
   const candidates = [];

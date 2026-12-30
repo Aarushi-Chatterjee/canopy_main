@@ -21,6 +21,7 @@ function toDomain(raw) {
     teamCapacity: raw.team_capacity ?? raw.teamCapacity ?? 3,
     members,
     participants: members,
+    applications: raw.applications ?? [],
     skillTags: raw.skill_tags ?? raw.skillTags ?? [raw.domain || 'climate'],
     startDate: raw.start_date ?? raw.startDate ?? raw.started_at ?? raw.startedAt ?? null,
     endDate: raw.end_date ?? raw.endDate ?? raw.ended_at ?? raw.endedAt ?? null,
@@ -39,8 +40,9 @@ function toDomain(raw) {
 
 function toDatabase(domain) {
   if (!domain) return null;
-  const callId = domain.buildCallId || domain.callId;
-  const members = domain.members || domain.participants || [];
+  const callId = domain.buildCallId !== undefined ? domain.buildCallId : domain.callId;
+  const hasMembers = domain.members !== undefined || domain.participants !== undefined;
+  const members = hasMembers ? (domain.members !== undefined ? domain.members : domain.participants) : undefined;
 
   const dbRecord = {
     id: domain.id
@@ -51,7 +53,8 @@ function toDatabase(domain) {
   if (domain.domain !== undefined) dbRecord.domain = domain.domain.toLowerCase();
   if (domain.stage !== undefined) dbRecord.stage = domain.stage;
   if (domain.teamCapacity !== undefined) dbRecord.team_capacity = domain.teamCapacity;
-  if (members !== undefined) dbRecord.members = members;
+  if (hasMembers) dbRecord.members = members;
+  if (domain.applications !== undefined) dbRecord.applications = domain.applications;
   if (domain.skillTags !== undefined) dbRecord.skill_tags = domain.skillTags;
   if (domain.startDate !== undefined || domain.startedAt !== undefined) {
     dbRecord.start_date = (domain.startDate || domain.startedAt || '').split('T')[0] || null;

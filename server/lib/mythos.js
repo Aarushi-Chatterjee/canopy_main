@@ -18,9 +18,9 @@ async function getListingIds() {
 
   // Shared DB storage (works across Vercel serverless instances)
   try {
-    const setting = await platformSettings.findByKey(SETTINGS_KEY);
-    if (Array.isArray(setting?.value)) {
-      setting.value.forEach(id => ids.add(String(id)));
+    const storedIds = await platformSettings.getSetting(SETTINGS_KEY, []);
+    if (Array.isArray(storedIds)) {
+      storedIds.forEach(id => ids.add(String(id)));
     }
   } catch (_) {
     // Fallback to local file if DB unavailable
@@ -50,7 +50,7 @@ async function addListingId(listingId) {
   const updated = [...existing, cleanId];
 
   try {
-    await platformSettings.upsertSetting(
+    await platformSettings.setSetting(
       SETTINGS_KEY,
       updated,
       'Registered Mythos marketplace listing IDs',

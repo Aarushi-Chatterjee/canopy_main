@@ -36,15 +36,15 @@ class BaseRepository {
 
   mapToDomain(item) {
     if (!item) return null;
-    return this.mapper && typeof this.mapper.toDomain === 'function' 
-      ? this.mapper.toDomain(item) 
+    return this.mapper && typeof this.mapper.toDomain === 'function'
+      ? this.mapper.toDomain(item)
       : item;
   }
 
   mapToDatabase(item) {
     if (!item) return null;
-    return this.mapper && typeof this.mapper.toDatabase === 'function' 
-      ? this.mapper.toDatabase(item) 
+    return this.mapper && typeof this.mapper.toDatabase === 'function'
+      ? this.mapper.toDatabase(item)
       : item;
   }
 
@@ -84,7 +84,8 @@ class BaseRepository {
         if (error) {
           this.handleFailure('find', error);
         } else if (Array.isArray(data)) {
-          return data.map(d => this.mapToDomain(d));
+          const domainItems = data.map(d => this.mapToDomain(d));
+          return filterFn ? domainItems.filter(filterFn) : domainItems;
         }
       } catch (err) {
         this.handleFailure('find', err);
